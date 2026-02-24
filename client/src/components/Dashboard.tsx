@@ -21,7 +21,7 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
         {/* Racing Theme Images */}
         <div className="space-y-4">
           {/* Top Row: Left Car + Title + Trophy */}
-          <div className="flex items-center justify-center gap-4 md:gap-8 flex-wrap">
+          <div className="flex items-center justify-center gap-2 md:gap-8">
             {/* Left Car - Speed Blur */}
             <img 
               src="/15888.webp" 
@@ -29,7 +29,7 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
               className="w-20 md:w-32 h-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
             />
             
-            <h1 className="text-4xl md:text-7xl font-bold tracking-tight">
+            <h1 className="text-2xl md:text-7xl font-bold tracking-tight">
               <span className="bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
                 PlatFormula.One
               </span>

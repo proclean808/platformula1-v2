@@ -73,3 +73,4 @@
 - [x] Add F6S Event Finder to Resources tab for startup events and networking opportunities
 - [x] Add F6S Event Finder card to Dashboard Featured Platforms
 - [x] Reduce left side F1 car (speed blur) size slightly
+- [x] Fix Dashboard hero layout - prevent trophy from wrapping to new line on mobile
