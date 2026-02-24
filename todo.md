@@ -80,3 +80,4 @@
 - [x] Create new FinishLine SDK tab with content
 - [x] Add Start Building button to Dashboard linking to new FinishLine SDK tab
 - [x] Replace FounderToolkit component with corrected version (typed event imports, scrollIntoView, JoyceGPT tab)
+- [x] Update AI models to correct versions: Gemini 3.1 and Claude Opus 4.6

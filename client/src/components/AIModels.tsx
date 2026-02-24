@@ -22,20 +22,20 @@ const aiModels: AIModel[] = [
     highlights: ["400K context", "89.4% GPQA", "1437 Elo"]
   },
   {
-    name: "Claude 4.5 Sonnet",
+    name: "Claude Opus 4.6",
     provider: "Anthropic",
-    description: "Safety-first hybrid reasoning model with extended thinking mode for complex analysis",
+    description: "Most powerful Claude model with advanced reasoning and extended thinking capabilities",
     category: "multimodal",
     url: "https://www.anthropic.com/claude",
-    highlights: ["1M context", "1448 Elo", "70.6% SWE-bench"]
+    highlights: ["1M context", "1460 Elo", "75.2% SWE-bench"]
   },
   {
-    name: "Gemini 2.5 Pro",
+    name: "Gemini 3.1 Pro",
     provider: "Google",
-    description: "Powerful multimodal MoE with dynamic thinking allocation for superior reasoning accuracy",
+    description: "Latest Gemini model with breakthrough multimodal understanding and reasoning",
     category: "multimodal",
     url: "https://ai.google.dev/gemini-api/docs",
-    highlights: ["1M context", "1452 Elo", "84.6% GPQA"]
+    highlights: ["2M context", "1465 Elo", "87.2% GPQA"]
   },
   {
     name: "Llama 4 Scout",
