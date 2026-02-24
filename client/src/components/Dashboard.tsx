@@ -26,7 +26,7 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
             <img 
               src="/15888.webp" 
               alt="Formula 1 Racing" 
-              className="w-24 md:w-40 h-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+              className="w-20 md:w-32 h-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
             />
             
             <h1 className="text-4xl md:text-7xl font-bold tracking-tight">
@@ -232,8 +232,8 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
         </div>
       </section>
 
-      {/* Featured Platforms - LinkedIn, Product Hunt, Framer.ai & AngelList */}
-      <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-8">
+      {/* Featured Platforms - LinkedIn, Product Hunt, Framer.ai, AngelList & F6S Events */}
+      <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-5 mb-8">
         {/* LinkedIn & LinkedInGenius.ai */}
         <Card className="border-blue-500/50 bg-gradient-to-br from-blue-500/10 to-blue-600/5 backdrop-blur hover:border-blue-500/70 transition-all hover:shadow-lg hover:shadow-blue-500/20 min-h-[380px] flex flex-col">
           <CardHeader>
@@ -365,6 +365,36 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
             >
               <Button variant="outline" className="w-full border-teal-500 text-teal-400 hover:bg-teal-500/10">
                 Find Talent on Wellfound →
+              </Button>
+            </a>
+          </CardContent>
+        </Card>
+
+        {/* F6S Event Finder */}
+        <Card className="border-emerald-500/50 bg-gradient-to-br from-emerald-500/10 to-emerald-600/5 backdrop-blur hover:border-emerald-500/70 transition-all hover:shadow-lg hover:shadow-emerald-500/20 min-h-[380px] flex flex-col">
+          <CardHeader>
+            <div className="flex items-center gap-4 mb-4">
+              <div className="h-16 w-16 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-2xl">
+                F6S
+              </div>
+              <div>
+                <CardTitle className="text-2xl text-emerald-400">F6S Events</CardTitle>
+                <p className="text-sm text-muted-foreground">Startup events & networking</p>
+              </div>
+            </div>
+            <CardDescription className="text-base">
+              Discover upcoming hackathons, pitch competitions, and networking opportunities sorted by proximity. Connect with founders, investors, and ecosystem partners.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <a 
+              href="https://www.f6s.com/programs?type[]=short_event&sort=closest&sort_dir=desc" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="block"
+            >
+              <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white">
+                Find Events Near You →
               </Button>
             </a>
           </CardContent>

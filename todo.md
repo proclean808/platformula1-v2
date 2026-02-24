@@ -71,3 +71,5 @@
 - [x] Rearrange Dashboard hero: align left F1 car + title + trophy horizontally, move smaller F1 car below
 - [x] Update all AI models in AI Models tab to latest versions (February 2026)
 - [x] Add F6S Event Finder to Resources tab for startup events and networking opportunities
+- [x] Add F6S Event Finder card to Dashboard Featured Platforms
+- [x] Reduce left side F1 car (speed blur) size slightly
