@@ -58,36 +58,16 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
           investors, and resources to accelerate your startup journey.
         </p>
 
-        <div className="flex flex-wrap gap-4 justify-center pt-4">
-          <Button 
-            size="lg" 
-            className="bg-orange-600 hover:bg-orange-700 text-white"
-            onClick={() => setActiveTab("builder")}
-          >
-            <Rocket className="mr-2 h-5 w-5" />
-            Start Building
-          </Button>
-          <Button 
-            size="lg" 
-            variant="outline"
-            className="border-emerald-500 text-emerald-500 hover:bg-emerald-500/10"
-            onClick={() => setActiveTab("resources")}
-          >
-            <TrendingUp className="mr-2 h-5 w-5" />
-            Explore Resources
-          </Button>
-        </div>
-
         {/* Value & Deadline Stats */}
-        <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8 max-w-6xl mx-auto">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6 max-w-5xl mx-auto">
           <Card 
             className="border-emerald-500/30 bg-emerald-500/5 flex-1 min-w-[280px] cursor-pointer hover:bg-emerald-500/10 transition-colors"
             onClick={() => setActiveTab("toolkit")}
           >
-            <CardContent className="pt-6">
-              <div className="text-center space-y-2">
+            <CardContent className="pt-4 pb-4">
+              <div className="text-center space-y-1">
                 <p className="text-sm text-muted-foreground">Total Toolkit Value</p>
-                <p className="text-4xl font-bold bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
+                <p className="text-3xl font-bold bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
                   $150K+
                 </p>
                 <p className="text-xs text-muted-foreground">in credits, bonuses & deals</p>
@@ -100,10 +80,10 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
             className="border-orange-500/30 bg-orange-500/5 flex-1 min-w-[280px] cursor-pointer hover:bg-orange-500/10 transition-colors"
             onClick={() => window.open('https://www.ycombinator.com/apply', '_blank')}
           >
-            <CardContent className="pt-6">
-              <div className="text-center space-y-2">
+            <CardContent className="pt-4 pb-4">
+              <div className="text-center space-y-1">
                 <p className="text-sm text-muted-foreground">Next YC Deadline</p>
-                <p className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
+                <p className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
                   14 Days
                 </p>
                 <p className="text-xs text-muted-foreground">S26 Early Deadline: Mar 8, 2026</p>
@@ -116,10 +96,10 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
             className="border-blue-500/30 bg-blue-500/5 flex-1 min-w-[280px] cursor-pointer hover:bg-blue-500/10 transition-colors"
             onClick={() => window.open('https://www.f6s.com/programs?type[]=short_event&sort=closest&sort_dir=desc', '_blank')}
           >
-            <CardContent className="pt-6">
-              <div className="text-center space-y-2">
+            <CardContent className="pt-4 pb-4">
+              <div className="text-center space-y-1">
                 <p className="text-sm text-muted-foreground">Upcoming Events</p>
-                <p className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-500 bg-clip-text text-transparent">
+                <p className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-500 bg-clip-text text-transparent">
                   Find Now
                 </p>
                 <p className="text-xs text-muted-foreground">hackathons, pitch events & networking</p>
