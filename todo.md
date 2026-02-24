@@ -77,3 +77,5 @@
 - [x] Add F6S Event Finder mini box to Dashboard stats section (alongside $150K and YC Deadline)
 - [x] Remove Start Building and Explore Resources buttons from Dashboard
 - [x] Reduce mini box padding and make them more compact in single row
+- [x] Create new FinishLine SDK tab with content
+- [x] Add Start Building button to Dashboard linking to new FinishLine SDK tab

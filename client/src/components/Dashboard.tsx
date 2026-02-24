@@ -58,6 +58,17 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
           investors, and resources to accelerate your startup journey.
         </p>
 
+        <div className="flex justify-center pt-4">
+          <Button 
+            size="lg" 
+            className="bg-purple-600 hover:bg-purple-700 text-white"
+            onClick={() => setActiveTab("finishline")}
+          >
+            <Rocket className="mr-2 h-5 w-5" />
+            Start Building
+          </Button>
+        </div>
+
         {/* Value & Deadline Stats */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6 max-w-5xl mx-auto">
           <Card 
