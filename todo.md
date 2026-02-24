@@ -67,3 +67,5 @@
 - [x] Create new AI Models tab with 16 top SOTA AI models (GPT-4, Claude, Gemini, Llama, o1, Cursor, Devin, DALL-E 3, Midjourney, Stable Diffusion, Flux, ElevenLabs, Whisper, Command R+, Mistral Large 2)
 - [x] Research and add F6S.com accelerator platform to Resources tab
 - [x] Remove duplicate checkered trophy image from left side of Dashboard hero
+- [ ] Replace checkered trophy image (15888.webp) in Dashboard with different F1 racing image
+- [x] Rearrange Dashboard hero: align left F1 car + title + trophy horizontally, move smaller F1 car below
