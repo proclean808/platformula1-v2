@@ -14,44 +14,44 @@ interface AIModel {
 
 const aiModels: AIModel[] = [
   {
-    name: "GPT-4",
+    name: "GPT-5",
     provider: "OpenAI",
-    description: "Most capable GPT model for complex reasoning, creative writing, and technical tasks",
+    description: "Unified system with intelligent routing between fast and deep thinking models for optimal performance",
     category: "multimodal",
-    url: "https://platform.openai.com/docs/models/gpt-4",
-    highlights: ["128K context", "Vision capable", "Function calling"]
+    url: "https://platform.openai.com/docs/models/gpt-5",
+    highlights: ["400K context", "89.4% GPQA", "1437 Elo"]
   },
   {
-    name: "Claude 3.5 Sonnet",
+    name: "Claude 4.5 Sonnet",
     provider: "Anthropic",
-    description: "Balanced model excelling at analysis, coding, and long-form content with strong safety",
+    description: "Safety-first hybrid reasoning model with extended thinking mode for complex analysis",
     category: "multimodal",
     url: "https://www.anthropic.com/claude",
-    highlights: ["200K context", "Vision", "Artifacts"]
+    highlights: ["1M context", "1448 Elo", "70.6% SWE-bench"]
   },
   {
-    name: "Gemini 2.0 Flash",
+    name: "Gemini 2.5 Pro",
     provider: "Google",
-    description: "Ultra-fast multimodal model with native tool use and real-time capabilities",
+    description: "Powerful multimodal MoE with dynamic thinking allocation for superior reasoning accuracy",
     category: "multimodal",
     url: "https://ai.google.dev/gemini-api/docs",
-    highlights: ["1M context", "Multimodal", "Real-time API"]
+    highlights: ["1M context", "1452 Elo", "84.6% GPQA"]
   },
   {
-    name: "Llama 3.3 70B",
+    name: "Llama 4 Scout",
     provider: "Meta",
-    description: "Open-source powerhouse matching proprietary models with full commercial license",
-    category: "text",
+    description: "Revolutionary open-source model with industry-leading 10M token context window",
+    category: "multimodal",
     url: "https://www.llama.com/",
-    highlights: ["Open source", "128K context", "Commercial use"]
+    highlights: ["10M context", "Multimodal", "Open source"]
   },
   {
-    name: "o1",
-    provider: "OpenAI",
-    description: "Reasoning model using chain-of-thought for complex problem-solving and STEM tasks",
+    name: "Moonshot Kimi K2",
+    provider: "Moonshot AI",
+    description: "Trillion-parameter MoE model from China, top performer in agentic benchmarks",
     category: "text",
-    url: "https://openai.com/o1/",
-    highlights: ["Advanced reasoning", "STEM focus", "Chain-of-thought"]
+    url: "https://www.moonshot.cn/",
+    highlights: ["1380 Elo", "Top Tau2-bench", "Agentic AI"]
   },
   {
     name: "Cursor AI",
@@ -86,12 +86,12 @@ const aiModels: AIModel[] = [
     highlights: ["High fidelity", "Prompt accuracy", "ChatGPT integration"]
   },
   {
-    name: "Midjourney v6",
+    name: "Midjourney v7",
     provider: "Midjourney",
-    description: "Leading AI art generator known for stunning aesthetics and artistic control",
+    description: "Leading AI art generator with unmatched artistic quality and creative control",
     category: "image",
     url: "https://www.midjourney.com/",
-    highlights: ["Artistic quality", "Style control", "Community platform"]
+    highlights: ["Top artistic visuals", "Advanced prompting", "Style precision"]
   },
   {
     name: "Stable Diffusion XL",
@@ -134,12 +134,12 @@ const aiModels: AIModel[] = [
     highlights: ["RAG optimized", "Citations", "10 languages"]
   },
   {
-    name: "Mistral Large 2",
+    name: "Mistral Large 3",
     provider: "Mistral AI",
-    description: "European AI champion with strong multilingual and code capabilities",
+    description: "675B-parameter MoE model, Europe's answer to frontier AI with exceptional value",
     category: "text",
     url: "https://mistral.ai/",
-    highlights: ["128K context", "Function calling", "European sovereignty"]
+    highlights: ["675B parameters", "$0.50/M tokens", "MoE architecture"]
   }
 ];
 

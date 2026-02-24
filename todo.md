@@ -69,3 +69,4 @@
 - [x] Remove duplicate checkered trophy image from left side of Dashboard hero
 - [ ] Replace checkered trophy image (15888.webp) in Dashboard with different F1 racing image
 - [x] Rearrange Dashboard hero: align left F1 car + title + trophy horizontally, move smaller F1 car below
+- [x] Update all AI models in AI Models tab to latest versions (February 2026)
