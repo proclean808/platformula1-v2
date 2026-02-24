@@ -79,3 +79,4 @@
 - [x] Reduce mini box padding and make them more compact in single row
 - [x] Create new FinishLine SDK tab with content
 - [x] Add Start Building button to Dashboard linking to new FinishLine SDK tab
+- [x] Replace FounderToolkit component with corrected version (typed event imports, scrollIntoView, JoyceGPT tab)
