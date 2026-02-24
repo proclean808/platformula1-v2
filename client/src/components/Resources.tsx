@@ -60,6 +60,7 @@ const resources: Resource[] = [
   { name: "Next AI", url: "https://www.nextcanada.com/next-ai/", description: "Canada's AI accelerator, 88 investments", category: "accelerator" },
   { name: "Accelerating Asia", url: "https://www.acceleratingasia.com", description: "Singapore-based, 98 investments", category: "accelerator" },
   { name: "Nvidia Inception", url: "https://www.nvidia.com/en-us/startups/", description: "GPU resources and support for AI startups", category: "accelerator" },
+  { name: "GenAI Fund FastTrack", url: "https://genaifund.ai/fasttrack-ai-accelerator/", description: "World's first PoC-to-enterprise accelerator. $1M+ in cloud/compute grants, guaranteed enterprise PoC before joining, NVIDIA technical support, and fast-track to ASEAN expansion. 12-week hybrid program (Vietnam-based)", category: "accelerator" },
   { name: "AI Grant", url: "https://aigrant.org", description: "Non-dilutive grants for AI researchers", category: "accelerator" },
   { name: "Alchemist Accelerator", url: "https://www.alchemistaccelerator.com", description: "Top program for seed-stage enterprise ventures", category: "accelerator" },
   { name: "Plug and Play", url: "https://www.plugandplaytechcenter.com", description: "Innovation platform connecting startups with corporations", category: "accelerator" },
