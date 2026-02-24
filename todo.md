@@ -70,3 +70,4 @@
 - [ ] Replace checkered trophy image (15888.webp) in Dashboard with different F1 racing image
 - [x] Rearrange Dashboard hero: align left F1 car + title + trophy horizontally, move smaller F1 car below
 - [x] Update all AI models in AI Models tab to latest versions (February 2026)
+- [x] Add F6S Event Finder to Resources tab for startup events and networking opportunities

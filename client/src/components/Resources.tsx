@@ -21,6 +21,7 @@ const resources: Resource[] = [
   
   // Platform Aggregators
   { name: "F6S", url: "https://www.f6s.com", description: "World's largest platform connecting 6M+ founders with 1000+ accelerators, investors, grants, and startup deals", category: "accelerator" },
+  { name: "F6S Event Finder", url: "https://www.f6s.com/programs?type[]=short_event&sort=closest&sort_dir=desc", description: "Discover upcoming startup events, hackathons, pitch competitions, and networking opportunities sorted by proximity", category: "accelerator" },
   
   // Techstars
   { name: "Techstars", url: "https://www.techstars.com", description: "$220K investment with global mentorship network (6,300+ startups)", category: "techstars", logo: "/techstars-logo.webp" },
