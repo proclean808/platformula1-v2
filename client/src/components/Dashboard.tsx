@@ -79,7 +79,7 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
         </div>
 
         {/* Value & Deadline Stats */}
-        <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8 max-w-4xl mx-auto">
+        <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8 max-w-6xl mx-auto">
           <Card 
             className="border-emerald-500/30 bg-emerald-500/5 flex-1 min-w-[280px] cursor-pointer hover:bg-emerald-500/10 transition-colors"
             onClick={() => setActiveTab("toolkit")}
@@ -108,6 +108,22 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
                 </p>
                 <p className="text-xs text-muted-foreground">S26 Early Deadline: Mar 8, 2026</p>
                 <p className="text-xs text-orange-400 mt-2">→ Apply to Y Combinator</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="border-blue-500/30 bg-blue-500/5 flex-1 min-w-[280px] cursor-pointer hover:bg-blue-500/10 transition-colors"
+            onClick={() => window.open('https://www.f6s.com/programs?type[]=short_event&sort=closest&sort_dir=desc', '_blank')}
+          >
+            <CardContent className="pt-6">
+              <div className="text-center space-y-2">
+                <p className="text-sm text-muted-foreground">Upcoming Events</p>
+                <p className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-500 bg-clip-text text-transparent">
+                  Find Now
+                </p>
+                <p className="text-xs text-muted-foreground">hackathons, pitch events & networking</p>
+                <p className="text-xs text-blue-400 mt-2">→ Browse F6S Events</p>
               </div>
             </CardContent>
           </Card>

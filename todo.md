@@ -74,3 +74,4 @@
 - [x] Add F6S Event Finder card to Dashboard Featured Platforms
 - [x] Reduce left side F1 car (speed blur) size slightly
 - [x] Fix Dashboard hero layout - prevent trophy from wrapping to new line on mobile
+- [x] Add F6S Event Finder mini box to Dashboard stats section (alongside $150K and YC Deadline)
