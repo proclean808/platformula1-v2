@@ -71,6 +71,7 @@ const resources: Resource[] = [
   { name: "Deepcore", url: "https://deepcore.jp/en/", description: "Tokyo-based AI and deep tech, 97 investments", category: "accelerator" },
   { name: "AI2 Incubator", url: "https://allenai.org/incubator", description: "Allen Institute's AI startup incubator", category: "accelerator" },
   { name: "Vercel AI Accelerator", url: "https://vercel.com/blog/the-vercel-ai-accelerator-is-back-with-6-million-in-credits", description: "$6M in credits for AI startups building with Vercel", category: "accelerator", logo: "/vercel-logo.png" },
+  { name: "Vercel AI SDK", url: "https://ai-sdk.dev/docs/introduction", description: "Open-source TypeScript toolkit for building AI apps with React, Next.js, Vue, and Svelte. Stream-first UI helpers, 20+ model providers, and edge-ready deployment", category: "accelerator", logo: "/vercel-logo.png" },
   { name: "Accel Atoms", url: "https://www.accel.com/programs/atoms", description: "Pre-seed AI cohort 2026 with up to $2M co-investment with Google AI Futures Fund", category: "accelerator" },
   { name: "a16z Speedrun", url: "https://a16z.com/speedrun/", description: "Tech, gaming, and AI accelerator with up to $1M funding and 600-person operator network", category: "accelerator" },
   { name: "Pear VC PearX", url: "https://pear.vc/pearx/", description: "Exclusive 12-week pre-seed accelerator with $250K-$2M investment, ~20 team batches, and 90% success rate. Dedicated recruiting, sales, and fundraising support", category: "accelerator" },
