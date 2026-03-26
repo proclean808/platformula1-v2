@@ -84,3 +84,4 @@
 - [x] Add GenAI Fund FastTrack AI Accelerator to Resources tab
 - [x] Add Vercel AI SDK tile to Resources tab under Vercel AI Accelerator
 - [x] Update YC application deadline tile on Dashboard to May 4
+- [x] Scrape all 11 pages of allaiapps.fun and add 75+ new AI tools to FounderToolkit
