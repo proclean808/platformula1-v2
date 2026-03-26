@@ -95,9 +95,9 @@ export default function Dashboard({ setActiveTab }: DashboardProps) {
               <div className="text-center space-y-1">
                 <p className="text-sm text-muted-foreground">Next YC Deadline</p>
                 <p className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
-                  14 Days
+                  May 4
                 </p>
-                <p className="text-xs text-muted-foreground">S26 Early Deadline: Mar 8, 2026</p>
+                <p className="text-xs text-muted-foreground">S26 Deadline: May 4, 2026</p>
                 <p className="text-xs text-orange-400 mt-2">→ Apply to Y Combinator</p>
               </div>
             </CardContent>

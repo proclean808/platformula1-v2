@@ -83,3 +83,4 @@
 - [x] Update AI models to correct versions: Gemini 3.1 and Claude Opus 4.6
 - [x] Add GenAI Fund FastTrack AI Accelerator to Resources tab
 - [x] Add Vercel AI SDK tile to Resources tab under Vercel AI Accelerator
+- [x] Update YC application deadline tile on Dashboard to May 4
