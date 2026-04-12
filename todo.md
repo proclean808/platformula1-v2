@@ -85,3 +85,14 @@
 - [x] Add Vercel AI SDK tile to Resources tab under Vercel AI Accelerator
 - [x] Update YC application deadline tile on Dashboard to May 4
 - [x] Scrape all 11 pages of allaiapps.fun and add 75+ new AI tools to FounderToolkit
+
+## Phase 2: Application Engine Build (Approved)
+- [x] Build StorageAdapter abstraction (IndexedDB Phase 1, Supabase-ready interface)
+- [x] Build FounderGraph shared state schema
+- [x] Build Builder as Application Engine (program intelligence, scoring, optimize pipeline, version control, cross-program reuse)
+- [x] Merge Application Assistant into Builder (YC templates, 3-variant one-liner generator)
+- [x] Build Tracking with IndexedDB, BPI/SAS scoring, Kanban + Timeline views, deadline alerts
+- [x] Build Pitch Studio with Weak Slide Detector, Narrative Engine, export formats
+- [x] Build Concept Refinement with ICP scoring, Problem Validation Index, Competitor Gap Analyzer
+- [x] Reduce Community to high-signal link hub only
+- [x] Test all tabs, checkpoint, push to GitHub

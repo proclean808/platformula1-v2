@@ -1,318 +1,248 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState, useEffect } from "react";
+import { loadFounderGraph, saveFounderGraph, type ICPProfile, type ProblemValidation } from "@/lib/storage";
+import { scoreICP, computePVI, computeBPI, computeSAS, scoreAnswer } from "@/lib/scoring";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Sparkles, Palette, Type, Lightbulb, Download, Loader2, RefreshCw } from "lucide-react";
-import { useState } from "react";
 import { toast } from "sonner";
 
-interface BrandIdentity {
-  names: string[];
-  taglines: string[];
-  colors: {
-    primary: string;
-    secondary: string;
-    accent: string;
-  };
-  positioning: string;
+interface Competitor { id: string; name: string; weakness: string; yourEdge: string; }
+
+function SliderInput({ label, value, onChange, description }: {
+  label: string; value: number; onChange: (v: number) => void; description?: string;
+}) {
+  return (
+    <div>
+      <div className="flex justify-between items-center mb-1">
+        <label className="text-sm text-gray-300">{label}</label>
+        <span className="text-sm font-bold text-white">{value}/10</span>
+      </div>
+      {description && <p className="text-xs text-gray-500 mb-2">{description}</p>}
+      <input
+        type="range" min={0} max={10} value={value}
+        onChange={e => onChange(Number(e.target.value))}
+        className="w-full accent-purple-500"
+      />
+    </div>
+  );
 }
 
 export default function ConceptRefinement() {
-  const [productDescription, setProductDescription] = useState("");
-  const [targetAudience, setTargetAudience] = useState("");
-  const [brandIdentity, setBrandIdentity] = useState<BrandIdentity | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [selectedName, setSelectedName] = useState("");
-  const [selectedTagline, setSelectedTagline] = useState("");
+  const [icp, setICP] = useState<ICPProfile>({
+    targetRole: "", companySize: "", industry: "",
+    painIntensity: 5, willingnessToPay: 5, accessibility: 5,
+  });
+  const [pv, setPV] = useState<ProblemValidation>({
+    statement: "", frequency: 5, urgency: 5, existingSpend: 5, validationIndex: 0,
+  });
+  const [competitors, setCompetitors] = useState<Competitor[]>([
+    { id: "c1", name: "", weakness: "", yourEdge: "" },
+    { id: "c2", name: "", weakness: "", yourEdge: "" },
+    { id: "c3", name: "", weakness: "", yourEdge: "" },
+  ]);
+  const [oneLiner, setOneLiner] = useState("");
+  const [bpi, setBPI] = useState(0);
+  const [sas, setSAS] = useState(0);
 
-  const handleGenerate = () => {
-    if (!productDescription.trim()) {
-      toast.error("Please describe your product");
-      return;
-    }
-    if (!targetAudience.trim()) {
-      toast.error("Please describe your target audience");
-      return;
-    }
+  useEffect(() => {
+    loadFounderGraph().then(g => {
+      setICP(g.icp);
+      setPV(g.problemValidation);
+      setOneLiner(g.idea.oneLiner);
+      const icpScore = scoreICP(g.icp.painIntensity, g.icp.willingnessToPay, g.icp.accessibility);
+      const pviScore = computePVI(g.problemValidation.frequency, g.problemValidation.urgency, g.problemValidation.existingSpend);
+      const clarity = g.idea.oneLiner ? scoreAnswer(g.idea.oneLiner, 20).clarity : 0;
+      setBPI(computeBPI({ clarityScore: clarity, differentiationScore: icpScore / 100, hasTraction: false, programAlignment: 0.5 }));
+      setSAS(computeSAS({ icpMatchScore: icpScore / 100, marketSizeScore: pviScore / 100, teamNarrativeScore: 0.5 }));
+    });
+  }, []);
 
-    setIsGenerating(true);
-
-    // Simulate AI generation (will be replaced with actual API call)
-    setTimeout(() => {
-      const mockBrand: BrandIdentity = {
-        names: [
-          "VelocityAI",
-          "NexusFlow",
-          "PulseCore",
-          "ZenithLabs",
-          "QuantumLeap"
-        ],
-        taglines: [
-          "Accelerate Your Vision",
-          "Where Innovation Meets Execution",
-          "Building Tomorrow, Today",
-          "Empowering Founders to Scale",
-          "Your Success, Amplified"
-        ],
-        colors: {
-          primary: "#10b981",
-          secondary: "#3b82f6",
-          accent: "#f59e0b"
-        },
-        positioning: `A cutting-edge platform designed for ${targetAudience}, solving ${productDescription}. Our unique value proposition combines AI-powered insights with human-centric design to deliver measurable results.`
-      };
-
-      setBrandIdentity(mockBrand);
-      setSelectedName(mockBrand.names[0]);
-      setSelectedTagline(mockBrand.taglines[0]);
-      setIsGenerating(false);
-      toast.success("Brand identity generated!");
-    }, 2000);
+  const recompute = (newICP: ICPProfile, newPV: ProblemValidation, newOneLiner: string) => {
+    const icpScore = scoreICP(newICP.painIntensity, newICP.willingnessToPay, newICP.accessibility);
+    const pviScore = computePVI(newPV.frequency, newPV.urgency, newPV.existingSpend);
+    const clarity = newOneLiner ? scoreAnswer(newOneLiner, 20).clarity : 0;
+    setBPI(computeBPI({ clarityScore: clarity, differentiationScore: icpScore / 100, hasTraction: false, programAlignment: 0.5 }));
+    setSAS(computeSAS({ icpMatchScore: icpScore / 100, marketSizeScore: pviScore / 100, teamNarrativeScore: 0.5 }));
   };
 
-  const handleDownloadBrandKit = () => {
-    if (!brandIdentity) return;
-    
-    const brandKit = `
-BRAND IDENTITY KIT
-==================
-
-Product Name: ${selectedName}
-Tagline: ${selectedTagline}
-
-COLOR PALETTE
--------------
-Primary: ${brandIdentity.colors.primary}
-Secondary: ${brandIdentity.colors.secondary}
-Accent: ${brandIdentity.colors.accent}
-
-POSITIONING STATEMENT
---------------------
-${brandIdentity.positioning}
-
-TARGET AUDIENCE
---------------
-${targetAudience}
-
-PRODUCT DESCRIPTION
-------------------
-${productDescription}
-`;
-
-    const blob = new Blob([brandKit], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${selectedName.replace(/\s+/g, '_')}_Brand_Kit.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    
-    toast.success("Brand kit downloaded!");
+  const updateICP = (field: keyof ICPProfile, value: string | number) => {
+    const updated = { ...icp, [field]: value };
+    setICP(updated);
+    recompute(updated, pv, oneLiner);
   };
+
+  const updatePV = (field: keyof ProblemValidation, value: string | number) => {
+    const updated = { ...pv, [field]: value };
+    setPV(updated);
+    recompute(icp, updated, oneLiner);
+  };
+
+  const save = async () => {
+    const g = await loadFounderGraph();
+    const pviScore = computePVI(pv.frequency, pv.urgency, pv.existingSpend);
+    await saveFounderGraph({
+      ...g, icp,
+      problemValidation: { ...pv, validationIndex: pviScore },
+      idea: { ...g.idea, oneLiner, updatedAt: Date.now() },
+      scores: { bpiGlobal: bpi, sasGlobal: sas, updatedAt: Date.now() },
+    });
+    toast("Concept saved.");
+  };
+
+  const icpScore = scoreICP(icp.painIntensity, icp.willingnessToPay, icp.accessibility);
+  const pviScore = computePVI(pv.frequency, pv.urgency, pv.existingSpend);
+  const scoreColor = (v: number) => v >= 70 ? "#10b981" : v >= 40 ? "#f59e0b" : "#ef4444";
+
+  const icpFields: { field: keyof ICPProfile; label: string; placeholder: string }[] = [
+    { field: "targetRole", label: "Target Role", placeholder: "e.g. CTO, VP Engineering, Founder" },
+    { field: "companySize", label: "Company Size", placeholder: "e.g. 1-50 employees, Series A-B" },
+    { field: "industry", label: "Industry", placeholder: "e.g. B2B SaaS, AI/ML, FinTech" },
+  ];
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Lightbulb className="h-8 w-8 text-primary" />
-          <h2 className="text-3xl font-bold">Concept Refinement</h2>
+    <div className="min-h-screen bg-black text-white p-4 md:p-6">
+      <div className="max-w-5xl mx-auto">
+        <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+          <div>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+              Concept Refinement
+            </h1>
+            <p className="text-gray-400 text-sm mt-1">ICP scoring · Problem Validation Index · Competitor Gap Analyzer</p>
+          </div>
+          <Button className="bg-emerald-700 hover:bg-emerald-600 text-white" onClick={save}>Save</Button>
         </div>
-        <p className="text-muted-foreground">
-          AI-powered brand identity creation. Generate names, taglines, color schemes, and positioning statements for your startup.
-        </p>
-      </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Input Section */}
-        <Card className="border-primary/20">
-          <CardHeader>
-            <CardTitle>Your Concept</CardTitle>
-            <CardDescription>Tell us about your product and target audience</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label>Product Description</Label>
-              <Textarea
-                placeholder="Describe what your product does and the problem it solves..."
-                value={productDescription}
-                onChange={(e) => setProductDescription(e.target.value)}
-                className="min-h-[120px] resize-none"
-              />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+          {[
+            { label: "ICP Score", value: icpScore, desc: "Ideal Customer Profile" },
+            { label: "PVI", value: pviScore, desc: "Problem Validation Index" },
+            { label: "BPI", value: bpi, desc: "Bullseye Probability Index" },
+            { label: "SAS", value: sas, desc: "Strategic Alignment Score" },
+          ].map(({ label, value, desc }) => (
+            <div key={label} className="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center">
+              <div className="text-3xl font-bold mb-1" style={{ color: scoreColor(value) }}>{value}</div>
+              <div className="text-sm font-semibold text-gray-300">{label}</div>
+              <div className="text-xs text-gray-600 mt-1">{desc}</div>
+              <div className="mt-2 h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                <div className="h-1.5 rounded-full transition-all duration-500" style={{ width: `${value}%`, backgroundColor: scoreColor(value) }} />
+              </div>
             </div>
+          ))}
+        </div>
 
-            <div className="space-y-2">
-              <Label>Target Audience</Label>
-              <Textarea
-                placeholder="Who are your ideal customers? (e.g., B2B SaaS founders, enterprise sales teams...)"
-                value={targetAudience}
-                onChange={(e) => setTargetAudience(e.target.value)}
-                className="min-h-[120px] resize-none"
-              />
-            </div>
-
-            <Button 
-              onClick={handleGenerate} 
-              disabled={isGenerating}
-              className="w-full"
-            >
-              {isGenerating ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Generating Brand Identity...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="mr-2 h-4 w-4" />
-                  Generate Brand Identity
-                </>
-              )}
-            </Button>
-          </CardContent>
-        </Card>
-
-        {/* Output Section */}
-        <Card className="border-primary/20">
-          <CardHeader>
-            <CardTitle>Your Brand Identity</CardTitle>
-            <CardDescription>AI-generated brand elements ready to use</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {brandIdentity ? (
-              <Tabs defaultValue="names" className="w-full">
-                <TabsList className="grid w-full grid-cols-3">
-                  <TabsTrigger value="names">Names</TabsTrigger>
-                  <TabsTrigger value="taglines">Taglines</TabsTrigger>
-                  <TabsTrigger value="colors">Colors</TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="names" className="space-y-3 mt-4">
-                  {brandIdentity.names.map((name, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setSelectedName(name)}
-                      className={`w-full text-left p-3 rounded-lg border transition-colors ${
-                        selectedName === name 
-                          ? 'border-primary bg-primary/10' 
-                          : 'border-border hover:border-primary/50'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-semibold">{name}</span>
-                        {selectedName === name && (
-                          <span className="text-xs text-primary">Selected</span>
-                        )}
-                      </div>
-                    </button>
-                  ))}
-                </TabsContent>
-
-                <TabsContent value="taglines" className="space-y-3 mt-4">
-                  {brandIdentity.taglines.map((tagline, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setSelectedTagline(tagline)}
-                      className={`w-full text-left p-3 rounded-lg border transition-colors ${
-                        selectedTagline === tagline 
-                          ? 'border-primary bg-primary/10' 
-                          : 'border-border hover:border-primary/50'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm">{tagline}</span>
-                        {selectedTagline === tagline && (
-                          <span className="text-xs text-primary">Selected</span>
-                        )}
-                      </div>
-                    </button>
-                  ))}
-                </TabsContent>
-
-                <TabsContent value="colors" className="space-y-4 mt-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-16 h-16 rounded-lg border-2 border-border"
-                        style={{ backgroundColor: brandIdentity.colors.primary }}
-                      />
-                      <div>
-                        <p className="font-semibold">Primary</p>
-                        <p className="text-sm text-muted-foreground">{brandIdentity.colors.primary}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-16 h-16 rounded-lg border-2 border-border"
-                        style={{ backgroundColor: brandIdentity.colors.secondary }}
-                      />
-                      <div>
-                        <p className="font-semibold">Secondary</p>
-                        <p className="text-sm text-muted-foreground">{brandIdentity.colors.secondary}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-16 h-16 rounded-lg border-2 border-border"
-                        style={{ backgroundColor: brandIdentity.colors.accent }}
-                      />
-                      <div>
-                        <p className="font-semibold">Accent</p>
-                        <p className="text-sm text-muted-foreground">{brandIdentity.colors.accent}</p>
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-              </Tabs>
-            ) : (
-              <div className="flex items-center justify-center min-h-[300px] text-muted-foreground">
-                <div className="text-center space-y-2">
-                  <Palette className="h-12 w-12 mx-auto opacity-50" />
-                  <p>Your brand identity will appear here</p>
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="lg:col-span-2 bg-gray-900 border border-gray-800 rounded-xl p-5">
+            <h2 className="text-lg font-semibold text-emerald-400 mb-3">Company One-Liner</h2>
+            <Textarea
+              value={oneLiner}
+              onChange={e => { setOneLiner(e.target.value); recompute(icp, pv, e.target.value); }}
+              placeholder="[Company] makes [product] for [ICP] to [outcome]."
+              className="bg-black border-gray-700 text-gray-200 text-sm min-h-[80px] resize-none focus:border-emerald-500"
+            />
+            {oneLiner && (
+              <div className="mt-2 text-xs text-gray-500">
+                {oneLiner.split(/\s+/).length} words · Clarity: {Math.round(scoreAnswer(oneLiner, 20).clarity * 100)}%
               </div>
             )}
-          </CardContent>
-        </Card>
-      </div>
+          </div>
 
-      {/* Positioning & Download */}
-      {brandIdentity && (
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Card className="border-primary/20">
-            <CardHeader>
-              <CardTitle>Positioning Statement</CardTitle>
-              <CardDescription>Your unique value proposition</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm leading-relaxed">{brandIdentity.positioning}</p>
-            </CardContent>
-          </Card>
+          <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-emerald-400">ICP Profile</h2>
+              <span className="text-2xl font-bold" style={{ color: scoreColor(icpScore) }}>{icpScore}</span>
+            </div>
+            <div className="space-y-3 mb-5">
+              {icpFields.map(({ field, label, placeholder }) => (
+                <div key={String(field)}>
+                  <label className="text-xs text-gray-400 mb-1 block">{label}</label>
+                  <input
+                    value={String(icp[field])}
+                    onChange={e => updateICP(field, e.target.value)}
+                    placeholder={placeholder}
+                    className="w-full bg-black border border-gray-700 text-gray-200 text-sm rounded-lg px-3 py-2 focus:border-emerald-500 outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="space-y-4">
+              <SliderInput label="Pain Intensity" value={icp.painIntensity} onChange={v => updateICP("painIntensity", v)} description="How painful? (1=minor, 10=business-critical)" />
+              <SliderInput label="Willingness to Pay" value={icp.willingnessToPay} onChange={v => updateICP("willingnessToPay", v)} description="How likely to pay? (1=never, 10=already budgeted)" />
+              <SliderInput label="Accessibility" value={icp.accessibility} onChange={v => updateICP("accessibility", v)} description="How easy to reach? (1=very hard, 10=direct channel)" />
+            </div>
+          </div>
 
-          <Card className="border-primary/20">
-            <CardHeader>
-              <CardTitle>Selected Brand</CardTitle>
-              <CardDescription>Your chosen identity elements</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <p className="text-sm text-muted-foreground">Name</p>
-                <p className="text-xl font-bold">{selectedName}</p>
+          <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-emerald-400">Problem Validation Index</h2>
+              <span className="text-2xl font-bold" style={{ color: scoreColor(pviScore) }}>{pviScore}</span>
+            </div>
+            <div className="mb-4">
+              <label className="text-xs text-gray-400 mb-1 block">Problem Statement</label>
+              <Textarea
+                value={pv.statement}
+                onChange={e => updatePV("statement", e.target.value)}
+                placeholder="Describe the specific problem in one clear sentence."
+                className="bg-black border-gray-700 text-gray-200 text-sm min-h-[80px] resize-none focus:border-emerald-500"
+              />
+            </div>
+            <div className="space-y-4">
+              <SliderInput label="Frequency" value={pv.frequency} onChange={v => updatePV("frequency", v)} description="How often does your ICP encounter this? (1=rarely, 10=daily)" />
+              <SliderInput label="Urgency" value={pv.urgency} onChange={v => updatePV("urgency", v)} description="How urgently do they need a solution? (1=can wait, 10=needs fix now)" />
+              <SliderInput label="Existing Spend" value={pv.existingSpend} onChange={v => updatePV("existingSpend", v)} description="Already spending on workarounds? (1=no, 10=significant budget)" />
+            </div>
+            <div className="mt-4 p-3 bg-gray-800 rounded-lg text-sm">
+              {pviScore >= 70
+                ? <span className="text-green-400">Strong signal — worth building for.</span>
+                : pviScore >= 40
+                ? <span className="text-yellow-400">Moderate — validate further before building.</span>
+                : <span className="text-red-400">Weak signal — reconsider problem or ICP.</span>}
+            </div>
+          </div>
+
+          <div className="lg:col-span-2 bg-gray-900 border border-gray-800 rounded-xl p-5">
+            <h2 className="text-lg font-semibold text-emerald-400 mb-4">Competitor Gap Analyzer</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {competitors.map((comp, i) => (
+                <div key={comp.id} className="bg-gray-800 border border-gray-700 rounded-lg p-4">
+                  <div className="text-xs text-gray-500 mb-2">Competitor {i + 1}</div>
+                  <input
+                    value={comp.name}
+                    onChange={e => setCompetitors(cs => cs.map(c => c.id === comp.id ? { ...c, name: e.target.value } : c))}
+                    placeholder="Competitor name"
+                    className="w-full bg-black border border-gray-700 text-gray-200 text-sm rounded px-2 py-1.5 mb-2 focus:border-emerald-500 outline-none"
+                  />
+                  <textarea
+                    value={comp.weakness}
+                    onChange={e => setCompetitors(cs => cs.map(c => c.id === comp.id ? { ...c, weakness: e.target.value } : c))}
+                    placeholder="Their key weakness..."
+                    rows={2}
+                    className="w-full bg-black border border-gray-700 text-gray-300 text-xs rounded px-2 py-1.5 mb-2 resize-none focus:border-yellow-500 outline-none"
+                  />
+                  <textarea
+                    value={comp.yourEdge}
+                    onChange={e => setCompetitors(cs => cs.map(c => c.id === comp.id ? { ...c, yourEdge: e.target.value } : c))}
+                    placeholder="Your edge over them..."
+                    rows={2}
+                    className="w-full bg-black border border-gray-700 text-emerald-300 text-xs rounded px-2 py-1.5 resize-none focus:border-emerald-500 outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+            {competitors.filter(c => c.name.trim()).length > 0 && (
+              <div className="mt-4 p-4 bg-gray-800 border border-emerald-900 rounded-lg">
+                <div className="text-sm font-semibold text-emerald-400 mb-2">Gap Summary</div>
+                {competitors.filter(c => c.name.trim()).map(c => (
+                  <div key={c.id} className="text-xs text-gray-300 mb-1">
+                    <span className="text-gray-500">vs {c.name}:</span>{" "}
+                    {c.weakness && <span className="text-red-400">Weak: {c.weakness}</span>}
+                    {c.weakness && c.yourEdge && <span className="text-gray-600"> → </span>}
+                    {c.yourEdge && <span className="text-emerald-400">Edge: {c.yourEdge}</span>}
+                  </div>
+                ))}
               </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Tagline</p>
-                <p className="text-lg">{selectedTagline}</p>
-              </div>
-              <Button onClick={handleDownloadBrandKit} className="w-full">
-                <Download className="mr-2 h-4 w-4" />
-                Download Brand Kit
-              </Button>
-            </CardContent>
-          </Card>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
