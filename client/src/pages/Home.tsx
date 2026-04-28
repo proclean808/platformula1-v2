@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Rocket, Database, Wrench, Mic, ListChecks, Users, FileText, Lightbulb, Menu } from "lucide-react";
+import { Rocket, Database, Wrench, Mic, ListChecks, Users, FileText, Lightbulb, Menu, Bot, BarChart3, Eye, Shield, Zap } from "lucide-react";
 import Dashboard from "@/components/Dashboard";
 import Resources from "@/components/Resources";
 import Builder from "@/components/Builder";
@@ -13,20 +13,25 @@ import ConceptRefinement from "@/components/ConceptRefinement";
 import { FounderToolkit } from "@/components/FounderToolkit";
 import AIModels from "@/components/AIModels";
 import { FinishLineSDK } from "@/components/FinishLineSDK";
-import { Zap } from "lucide-react";
+import { VentureVision } from "@/components/VentureVision";
+import { VentureVault } from "@/components/VentureVault";
 
+
+// Navigation ordered as a chronological founder journey
 const navigationItems = [
-  { id: "dashboard", label: "Dashboard", icon: Rocket, color: "blue" },
-  { id: "resources", label: "Resources", icon: Database, color: "emerald" },
-  { id: "builder", label: "Builder", icon: Wrench, color: "orange" },
-  { id: "pitch", label: "Pitch Studio", icon: Mic, color: "blue" },
-  { id: "tracking", label: "Tracking", icon: ListChecks, color: "teal" },
-  { id: "community", label: "Community", icon: Users, color: "teal" },
-  { id: "application", label: "Application Assistant", icon: FileText, color: "purple" },
-  { id: "concept", label: "Concept Refinement", icon: Lightbulb, color: "purple" },
-  { id: "toolkit", label: "Founder Toolkit", icon: Wrench, color: "orange" },
-  { id: "aimodels", label: "AI Models", icon: Zap, color: "purple" },
-  { id: "finishline", label: "FinishLine SDK", icon: Rocket, color: "purple" },
+  { id: "dashboard",   label: "Home",          icon: Rocket,     color: "blue" },
+  { id: "concept",     label: "Concept",       icon: Lightbulb,  color: "purple" },
+  { id: "builder",     label: "Builder",       icon: Wrench,     color: "orange" },
+  { id: "pitch",       label: "Pitch Studio",  icon: Mic,        color: "pink" },
+  { id: "resources",   label: "Resources",     icon: Database,   color: "emerald" },
+  { id: "tracking",    label: "Tracking",      icon: ListChecks, color: "teal" },
+  { id: "toolkit",     label: "JoyceGPT",      icon: Bot,        color: "violet" },
+  { id: "application", label: "Applications",  icon: FileText,   color: "indigo" },
+  { id: "aimodels",    label: "AI Models",     icon: Zap,        color: "cyan" },
+  { id: "community",   label: "Community",     icon: Users,      color: "rose" },
+  { id: "finishline",   label: "FinishLine SDK", icon: BarChart3, color: "amber" },
+  { id: "venturevision",label: "Venture Vision", icon: Eye,       color: "violet" },
+  { id: "venturevault", label: "Venture Vault",  icon: Shield,    color: "amber" },
 ];
 
 export default function Home() {
@@ -69,12 +74,18 @@ export default function Home() {
                     {navigationItems.map((item) => {
                       const Icon = item.icon;
                       const isActive = activeTab === item.id;
-                      const colorClasses = {
-                        blue: isActive ? 'bg-blue-600 text-white' : 'hover:bg-blue-500/10 text-blue-400 hover:text-blue-300',
+                      const colorClasses: Record<string,string> = {
+                        blue:    isActive ? 'bg-blue-600 text-white'    : 'hover:bg-blue-500/10 text-blue-400 hover:text-blue-300',
                         emerald: isActive ? 'bg-emerald-600 text-white' : 'hover:bg-emerald-500/10 text-emerald-400 hover:text-emerald-300',
-                        orange: isActive ? 'bg-orange-600 text-white' : 'hover:bg-orange-500/10 text-orange-400 hover:text-orange-300',
-                        purple: isActive ? 'bg-purple-600 text-white' : 'hover:bg-purple-500/10 text-purple-400 hover:text-purple-300',
-                        teal: isActive ? 'bg-teal-600 text-white' : 'hover:bg-teal-500/10 text-teal-400 hover:text-teal-300',
+                        orange:  isActive ? 'bg-orange-600 text-white'  : 'hover:bg-orange-500/10 text-orange-400 hover:text-orange-300',
+                        purple:  isActive ? 'bg-purple-600 text-white'  : 'hover:bg-purple-500/10 text-purple-400 hover:text-purple-300',
+                        teal:    isActive ? 'bg-teal-600 text-white'    : 'hover:bg-teal-500/10 text-teal-400 hover:text-teal-300',
+                        pink:    isActive ? 'bg-pink-600 text-white'    : 'hover:bg-pink-500/10 text-pink-400 hover:text-pink-300',
+                        violet:  isActive ? 'bg-violet-600 text-white'  : 'hover:bg-violet-500/10 text-violet-400 hover:text-violet-300',
+                        indigo:  isActive ? 'bg-indigo-600 text-white'  : 'hover:bg-indigo-500/10 text-indigo-400 hover:text-indigo-300',
+                        cyan:    isActive ? 'bg-cyan-600 text-white'    : 'hover:bg-cyan-500/10 text-cyan-400 hover:text-cyan-300',
+                        rose:    isActive ? 'bg-rose-600 text-white'    : 'hover:bg-rose-500/10 text-rose-400 hover:text-rose-300',
+                        amber:   isActive ? 'bg-amber-600 text-white'   : 'hover:bg-amber-500/10 text-amber-400 hover:text-amber-300',
                       };
                       return (
                         <button
@@ -101,7 +112,7 @@ export default function Home() {
               </div>
               <div>
                 <h1 className="text-xl font-bold">PlatFormula.One</h1>
-                <p className="text-xs text-muted-foreground hidden sm:block">B2B SaaS AI Startup Accelerator</p>
+                <p className="text-xs text-muted-foreground hidden sm:block">The Founder Intelligence Platform</p>
               </div>
             </button>
           </div>
@@ -111,12 +122,18 @@ export default function Home() {
             {navigationItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
-              const colorClasses = {
-                blue: isActive ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'text-blue-400 hover:text-blue-300 hover:bg-blue-500/10',
+              const colorClasses: Record<string,string> = {
+                blue:    isActive ? 'bg-blue-600 hover:bg-blue-700 text-white'    : 'text-blue-400 hover:text-blue-300 hover:bg-blue-500/10',
                 emerald: isActive ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10',
-                orange: isActive ? 'bg-orange-600 hover:bg-orange-700 text-white' : 'text-orange-400 hover:text-orange-300 hover:bg-orange-500/10',
-                purple: isActive ? 'bg-purple-600 hover:bg-purple-700 text-white' : 'text-purple-400 hover:text-purple-300 hover:bg-purple-500/10',
-                teal: isActive ? 'bg-teal-600 hover:bg-teal-700 text-white' : 'text-teal-400 hover:text-teal-300 hover:bg-teal-500/10',
+                orange:  isActive ? 'bg-orange-600 hover:bg-orange-700 text-white'  : 'text-orange-400 hover:text-orange-300 hover:bg-orange-500/10',
+                purple:  isActive ? 'bg-purple-600 hover:bg-purple-700 text-white'  : 'text-purple-400 hover:text-purple-300 hover:bg-purple-500/10',
+                teal:    isActive ? 'bg-teal-600 hover:bg-teal-700 text-white'    : 'text-teal-400 hover:text-teal-300 hover:bg-teal-500/10',
+                pink:    isActive ? 'bg-pink-600 hover:bg-pink-700 text-white'    : 'text-pink-400 hover:text-pink-300 hover:bg-pink-500/10',
+                violet:  isActive ? 'bg-violet-600 hover:bg-violet-700 text-white'  : 'text-violet-400 hover:text-violet-300 hover:bg-violet-500/10',
+                indigo:  isActive ? 'bg-indigo-600 hover:bg-indigo-700 text-white'  : 'text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10',
+                cyan:    isActive ? 'bg-cyan-600 hover:bg-cyan-700 text-white'    : 'text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10',
+                rose:    isActive ? 'bg-rose-600 hover:bg-rose-700 text-white'    : 'text-rose-400 hover:text-rose-300 hover:bg-rose-500/10',
+                amber:   isActive ? 'bg-amber-600 hover:bg-amber-700 text-white'   : 'text-amber-400 hover:text-amber-300 hover:bg-amber-500/10',
               };
               return (
                 <Button
@@ -156,8 +173,10 @@ export default function Home() {
         {activeTab === "application" && <ApplicationAssistant />}
         {activeTab === "concept" && <ConceptRefinement />}
         {activeTab === "toolkit" && <FounderToolkit />}
-        {activeTab === "aimodels" && <AIModels />}
-        {activeTab === "finishline" && <FinishLineSDK />}
+        {activeTab === "aimodels"    && <AIModels />}
+        {activeTab === "finishline"   && <FinishLineSDK />}
+        {activeTab === "venturevision" && <VentureVision />}
+        {activeTab === "venturevault"  && <VentureVault />}
       </main>
 
       {/* Footer */}
@@ -195,17 +214,14 @@ export default function Home() {
                     Application Help
                   </button>
                 </p>
-                <p>
-                  <button onClick={() => setActiveTab("concept")} className="text-foreground hover:text-primary transition-colors">
-                    Brand Identity Tools
-                  </button>
-                </p>
+                <p><button onClick={() => setActiveTab("concept")} className="text-foreground hover:text-primary transition-colors">Concept Refinement</button></p>
+                <p><button onClick={() => setActiveTab("toolkit")} className="text-foreground hover:text-primary transition-colors">Talk to JoyceGPT</button></p>
               </div>
             </div>
             <div>
               <h3 className="font-semibold mb-4 text-primary">About</h3>
               <p className="text-sm text-foreground">
-                PlatFormula.ONE connects B2B SaaS founders with accelerators, investors, and resources to accelerate their startup journey.
+                PlatFormula.ONE is the founder intelligence platform — SOTA, BIC, and BOB resources curated and powered by embedded multi-model AI. Your co-founder. Your fast track to launch.
               </p>
             </div>
           </div>
