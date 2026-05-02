@@ -29,7 +29,7 @@ const navigationItems = [
   { id: "application", label: "Applications",  icon: FileText,   color: "indigo" },
   { id: "aimodels",    label: "AI Models",     icon: Zap,        color: "cyan" },
   { id: "community",   label: "Community",     icon: Users,      color: "rose" },
-  { id: "finishline",   label: "FinishLine SDK", icon: BarChart3, color: "amber" },
+  { id: "finishline",   label: "Build with Manus", icon: Rocket,    color: "blue"  },
   { id: "venturevision",label: "Venture Vision", icon: Eye,       color: "violet" },
   { id: "venturevault", label: "Venture Vault",  icon: Shield,    color: "amber" },
 ];
