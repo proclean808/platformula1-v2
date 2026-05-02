@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Rocket, Database, Wrench, Mic, ListChecks, Users, FileText, Lightbulb, Menu, Bot, BarChart3, Eye, Shield, Zap } from "lucide-react";
+import { Rocket, Database, Wrench, Mic, ListChecks, Users, FileText, Lightbulb, Menu, Bot, BarChart3, Eye, Shield, Zap, Layout } from "lucide-react";
+import { PageTemplates } from "@/components/PageTemplates";
 import Dashboard from "@/components/Dashboard";
 import Resources from "@/components/Resources";
 import Builder from "@/components/Builder";
@@ -32,6 +33,7 @@ const navigationItems = [
   { id: "finishline",   label: "Build with Manus", icon: Rocket,    color: "blue"  },
   { id: "venturevision",label: "Venture Vision", icon: Eye,       color: "violet" },
   { id: "venturevault", label: "Venture Vault",  icon: Shield,    color: "amber" },
+  { id: "templates",    label: "Page Templates", icon: Layout,    color: "cyan"  },
 ];
 
 export default function Home() {
@@ -177,6 +179,7 @@ export default function Home() {
         {activeTab === "finishline"   && <FinishLineSDK />}
         {activeTab === "venturevision" && <VentureVision />}
         {activeTab === "venturevault"  && <VentureVault />}
+        {activeTab === "templates"      && <PageTemplates />}
       </main>
 
       {/* Footer */}
