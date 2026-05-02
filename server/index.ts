@@ -10,8 +10,8 @@ async function startServer() {
   const app = express();
   const server = createServer(app);
 
-  // Serve static files - in production, files are in the same dist folder
-  const staticPath = path.resolve(__dirname, "..", "public");
+  // Serve static files - built output is in dist/public (same dir as dist/index.js)
+  const staticPath = path.resolve(__dirname, "public");
 
   app.use(express.static(staticPath));
 
